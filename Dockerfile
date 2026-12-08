@@ -7,7 +7,7 @@
 
 # STAGE 1: BUILDER - proj built from source and pyproj linked against it
 
-FROM python:3.14-slim-trixie AS builder
+FROM python:3.15-slim-trixie AS builder
 
 ARG PROJ_VERSION=9.8.1
 ARG PROJ_SHA256=af5b731c145c1d13c4e3b4eeb7d167e94e845e440f71e3496b4ed8dae0291960
@@ -65,7 +65,7 @@ RUN rm -rf /opt/venv/lib/python*/site-packages/pip \
 
 # STAGE 2: RUNTIME - just what we need, and nothing more
 
-FROM python:3.14-slim-trixie
+FROM python:3.15-slim-trixie
 
 # 1) wire pyproj to the source-built proj at /opt/proj
 # 2) don't write __pycache__/*.pyc - respect read-only fs
